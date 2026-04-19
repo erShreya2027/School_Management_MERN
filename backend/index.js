@@ -1,5 +1,5 @@
-const express = require("express")
-const cors = require("cors")
+const express = require("express")//create server
+const cors = require("cors")//allow request from ports
 const mongoose = require("mongoose")
 const dotenv = require("dotenv")
 // const bodyParser = require("body-parser")
@@ -13,10 +13,10 @@ dotenv.config();
 // app.use(bodyParser.json({ limit: '10mb', extended: true }))
 // app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }))
 
-app.use(express.json({ limit: '10mb' }))
+app.use(express.json({ limit: '10mb' }))//server uses json data
 app.use(cors())
 
-mongoose
+mongoose//db connection
     .connect(process.env.MONGO_URL, {
         useNewUrlParser: true,
         useUnifiedTopology: true
